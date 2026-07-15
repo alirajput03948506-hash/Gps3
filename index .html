@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GPS Camera Tracker</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-location-dot"></i>
+                    <h1>GPS Camera Tracker</h1>
+                </div>
+                <div class="status">
+                    <span id="connection-status" class="status-dot online"></span>
+                    <span id="status-text">Ready</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <!-- Location Dashboard -->
+            <section class="dashboard">
+                <h2 class="section-title">
+                    <i class="fas fa-map-marker-alt"></i> Live Location
+                </h2>
+                
+                <div class="cards-grid">
+                    <!-- Latitude Card -->
+                    <div class="info-card">
+                        <div class="card-icon">
+                            <i class="fas fa-arrow-up"></i>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-label">Latitude</div>
+                            <div id="latitude" class="card-value">--</div>
+                        </div>
+                    </div>
+
+                    <!-- Longitude Card -->
+                    <div class="info-card">
+                        <div class="card-icon">
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-label">Longitude</div>
+                            <div id="longitude" class="card-value">--</div>
+                        </div>
+                    </div>
+
+                    <!-- Accuracy Card -->
+                    <div class="info-card">
+                        <div class="card-icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-label">Accuracy</div>
+                            <div id="accuracy" class="card-value">-- m</div>
+                        </div>
+                    </div>
+
+                    <!-- Time Card -->
+                    <div class="info-card">
+                        <div class="card-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-label">Current Time</div>
+                            <div id="current-time" class="card-value">--</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button id="get-location-btn" class="btn primary-btn">
+                        <i class="fas fa-location-crosshairs"></i>
+                        Get My Location
+                    </button>
+                    
+                    <button id="toggle-live-btn" class="btn secondary-btn">
+                        <i class="fas fa-sync"></i>
+                        <span id="live-text">Start Live Updates</span>
+                    </button>
+                    
+                    <button id="open-map-btn" class="btn map-btn" disabled>
+                        <i class="fas fa-map"></i>
+                        Open in Maps
+                    </button>
+                </div>
+
+                <div id="location-error" class="error-message"></div>
+            </section>
+
+            <!-- Camera Section -->
+            <section class="camera-section">
+                <h2 class="section-title">
+                    <i class="fas fa-camera"></i> Live Camera
+                </h2>
+                
+                <div class="camera-container">
+                    <video id="camera-preview" autoplay playsinline></video>
+                    <canvas id="photo-canvas" style="display: none;"></canvas>
+                    
+                    <div class="camera-overlay">
+                        <div class="camera-controls">
+                            <button id="start-camera-btn" class="btn camera-btn">
+                                <i class="fas fa-video"></i> Start Camera
+                            </button>
+                            <button id="capture-btn" class="btn capture-btn" disabled>
+                                <i class="fas fa-camera"></i> Capture Photo
+                            </button>
+                            <button id="stop-camera-btn" class="btn stop-btn" disabled>
+                                <i class="fas fa-stop"></i> Stop Camera
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Captured Photo -->
+                <div id="captured-photo-container" class="captured-photo">
+                    <h3>Captured Photo</h3>
+                    <img id="captured-image" alt="Captured photo">
+                    <div class="photo-actions">
+                        <button id="download-photo-btn" class="btn primary-btn" disabled>
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                        <button id="clear-photo-btn" class="btn secondary-btn" disabled>
+                            <i class="fas fa-trash"></i> Clear
+                        </button>
+                    </div>
+                </div>
+
+                <div id="camera-error" class="error-message"></div>
+            </section>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>Built with HTML5 Geolocation &amp; Media APIs • Secure &amp; Private</p>
+            <div class="coords" id="coords-footer"></div>
+        </footer>
+    </div>
+
+    <!-- Permission Modal -->
+    <div id="permission-modal" class="modal">
+        <div class="modal-content">
+            <h3 id="modal-title">Permission Required</h3>
+            <p id="modal-message"></p>
+            <button id="modal-close-btn" class="btn primary-btn">OK</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
